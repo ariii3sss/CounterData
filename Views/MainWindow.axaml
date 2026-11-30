@@ -1,0 +1,546 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CounterData.ViewModels"
+        xmlns:design="using:CounterData.Design"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="CounterData.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Title="Counter Data"
+        SystemDecorations="None"
+        Background="{DynamicResource BgBaseBrush}"
+        ShowInTaskbar="True">
+
+    <Design.DataContext>
+        <design:DesignMainViewModel/>
+    </Design.DataContext>
+
+    <Window.Styles>
+        <Style Selector="Rectangle">
+            <Setter Property="Stroke" Value="{DynamicResource SecondaryBrush}"/>
+            <Setter Property="Margin" Value="0,20"/>
+            <Setter Property="StrokeThickness" Value="1"/>
+        </Style>
+
+        <Style Selector="ComboBox">
+            <Setter Property="Background" Value="{DynamicResource BgPanelBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="10"/>
+        </Style>
+
+        <Style Selector="Border">
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource SecondaryBrush}"/>
+        </Style>
+
+        <Style Selector="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0,0,0,3"/>
+            <Setter Property="CornerRadius" Value="2"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="DemiBold"/>
+            <Setter Property="FontSize" Value="16"/>
+        </Style>
+
+        <Style Selector="Button.Default">
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TxtSecondaryBrush}"/>
+        </Style>
+
+        <Style Selector="Button.Press">
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+        </Style>
+
+        <Style Selector="Button.SettingsButton">
+            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+            <Setter Property="Margin" Value="0,20,0,20"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="{DynamicResource BgPanelBrush}"/>
+        </Style>
+
+        <Style Selector="Button:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+
+        <Style Selector="Button.Press:pointerover /template/ ContentPresenter">
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+        </Style>
+
+        <Style Selector="Button.Default:pointerover /template/ ContentPresenter">
+            <Setter Property="BorderThickness" Value="0,0,0,3"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource SecondaryBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SecondaryBrush}"/>
+        </Style>
+
+        <Style Selector="Button.Folder:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource BgSurfaceBrush}"/>
+        </Style>
+
+        <Style Selector="Button.Folder Image.PrimaryImage">
+            <Setter Property="IsVisible" Value="True"/>
+        </Style>
+
+        <Style Selector="Button.Folder Image.SecondaryImage">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
+
+
+        <Style Selector="Button.Folder:pointerover > Panel > Image.PrimaryImage">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
+
+        <Style Selector="Button.Folder:pointerover > Panel > Image.SecondaryImage">
+            <Setter Property="IsVisible" Value="True"/>
+        </Style>
+
+        <Style Selector="Button.SettingsButton:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SecondaryBrush}"/>
+        </Style>
+
+        <Style Selector="TextBlock.SettingsTitle">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
+
+        <Style Selector="TextBlock.FieldTitle">
+            <Setter Property="Foreground" Value="{DynamicResource TxtSecondaryBrush}"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid Margin="10">
+        <Border Grid.Row="0"
+                Background="{DynamicResource BgSurfaceBrush}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="70"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0"
+                        Background="{DynamicResource BgPanelBrush}">
+                    <Grid>
+                        <WrapPanel>
+                            <Border Background="{DynamicResource SecondaryBrush}"
+                                    VerticalAlignment="Center"
+                                    Margin="10">
+                                <Image Source="avares://CounterData/Assets/document_icon.png"
+                                       Width="20"
+                                       Margin="10"/>
+                            </Border>
+
+                            <TextBlock Text="{Binding SelectedCounter.Name}"
+                                       VerticalAlignment="Center"
+                                       FontWeight="SemiBold"
+                                       FontSize="16"/>
+                        </WrapPanel>
+
+                        <WrapPanel HorizontalAlignment="Center"
+                                   VerticalAlignment="Center">
+
+                            <Button Name="Recognition_btn"
+                                    Classes.Default="{Binding !IsRecognition}"
+                                    Classes.Press="{Binding IsRecognition}"
+                                    Command="{Binding RecognitionPanelCommand}"
+                                    Margin="0,0,5,0">
+
+                                <WrapPanel Margin="5">
+                                    <Panel>
+                                        <Image Source="avares://CounterData/Assets/recognition_icon_primary.png"
+                                               Width="20"
+                                               Margin="0,0,10,0"
+                                               IsVisible="{Binding IsRecognition}"/>
+                                        <Image Source="avares://CounterData/Assets/recognition_icon_secondary.png"
+                                               Width="20"
+                                               Margin="0,0,10,0"
+                                               IsVisible="{Binding !IsRecognition}"/>
+                                    </Panel>
+                                    <TextBlock Text="Распознавание данных"/>
+                                </WrapPanel>
+                            </Button>
+
+                            <Button Name="Settings_btn"
+                                    Classes.Default="{Binding !IsSettings}"
+                                    Classes.Press="{Binding IsSettings}"
+                                    Command="{Binding SettingsPanelCommand}"
+                                    Margin="5,0,0,0">
+
+                                <WrapPanel Margin="5">
+                                    <Panel>
+                                        <Image Source="avares://CounterData/Assets/settings_icon_primary.png"
+                                               Width="20"
+                                               Margin="0,0,10,0"
+                                               IsVisible="{Binding IsSettings}"/>
+                                        <Image Source="avares://CounterData/Assets/settings_icon_secondary.png"
+                                               Width="20"
+                                               Margin="0,0,10,0"
+                                               IsVisible="{Binding !IsSettings}"/>
+                                    </Panel>
+                                    <TextBlock Text="Настройки"/>
+                                </WrapPanel>
+                            </Button>
+                        </WrapPanel>
+
+                        <WrapPanel HorizontalAlignment="Right"
+                                   VerticalAlignment="Center">
+                            <Button Name="RollUp_btn"
+                                    Content="ー"
+                                    Margin="10,0"
+                                    FontSize="20"
+                                    Command="{Binding MinimizeCommand}"/>
+                            <Button Name="Close_btn"
+                                    Content="✕"
+                                    Margin="10,0"
+                                    FontSize="20"
+                                    Command="{Binding CloseCommand}"/>
+                        </WrapPanel>
+
+                    </Grid>
+                </Border>
+
+                <!-- Распознавание -->
+
+                <Grid Grid.Row="1"
+                      IsVisible="{Binding IsRecognition}"
+                      Margin="20"
+                      VerticalAlignment="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"
+                            Background="{DynamicResource BgPanel}"
+                            VerticalAlignment="Stretch"
+                            Margin="0,0,5,0">
+                        <StackPanel Margin="20">
+                            <TextBlock Text="Последние кадры"
+                                       FontSize="18"
+                                       FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            Background="{DynamicResource BgPanel}"
+                            VerticalAlignment="Stretch"
+                            Margin="5,0,0,0">
+                        <StackPanel Margin="20">
+                            <TextBlock Text="Результаты распознавания"
+                                       FontSize="18"
+                                       FontWeight="Bold"/>
+
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Column="0"
+                                           Grid.Row="0"
+                                           VerticalAlignment="Center"
+                                           Margin="0,10"
+                                           Text="Показания счетчика"/>
+
+                                <TextBlock Grid.Column="0"
+                                           Grid.Row="1"
+                                           VerticalAlignment="Center"
+                                           Margin="0,10"
+                                           Text="Дата съемки"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Grid.Row="0"
+                                           Margin="0,10"
+                                           Text="-"
+                                           FontSize="18"
+                                           FontWeight="DemiBold"/>
+
+                                <TextBlock Grid.Column="1"
+                                           Grid.Row="1"
+                                           Margin="0,10"
+                                           Text="-"
+                                           FontWeight="DemiBold"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!--Настройки-->
+
+                <Grid Grid.Row="1"
+                      IsVisible="{Binding IsSettings}"
+                      Margin="20">
+                    <Border Background="{DynamicResource BgPanel}">
+
+                        <ScrollViewer VerticalScrollBarVisibility="Visible">
+
+                            <StackPanel Margin="20">
+                                <TextBlock Classes="SettingsTitle"
+                                           Text="Источник видеоданных"/>
+                                <Grid>
+                                    <TextBlock Text="Протестировать с видео"
+                                               HorizontalAlignment="Left"
+                                               VerticalAlignment="Center"/>
+                                    <ToggleSwitch HorizontalAlignment="Right"
+                                                  VerticalAlignment="Center"
+                                                  IsChecked="{Binding AppSettings.IsVideoTest}"/>
+                                </Grid>
+
+                                <StackPanel IsVisible="{Binding AppSettings.IsVideoTest}">
+                                    <Border Background="{DynamicResource SecondaryBrush}">
+                                        <StackPanel Margin="10">
+                                            <TextBlock Classes="FieldTitle"
+                                                       Text="Файл видеозаписи"/>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="10*"/>
+                                                    <ColumnDefinition Width="1*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBox Grid.Column="0"
+                                                         Background="{DynamicResource BgPanelBrush}"
+                                                         CornerRadius="10"
+                                                         BorderThickness="0"
+                                                         FontSize="15"
+                                                         Text="{Binding AppSettings.VideoFilePath}"/>
+                                                <Button Classes="Folder"
+                                                        Grid.Column="1"
+                                                        Background="{DynamicResource BgPanelBrush}"
+                                                        Margin="10,0,0,0"
+                                                        CornerRadius="10"
+                                                        Command="{Binding PickVideoFileCommand}">
+                                                    <Panel>
+                                                        <Image Classes="PrimaryImage"
+                                                               Source="avares://CounterData/Assets/folder_icon_primary.png"
+                                                               Width="20"/>
+                                                        <Image Classes="SecondaryImage"
+                                                               Source="avares://CounterData/Assets/folder_icon_secondary.png"
+                                                               Width="20"/>
+                                                    </Panel>
+                                                </Button>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <TextBlock Classes="FieldTitle"
+                                               TextWrapping="Wrap"
+                                               Margin="0,10,0,0"
+                                               Text="Вместо потока с IP-камеры система будет использовать выбранную видеозапись, содержащую показания счётчика"/>
+                                </StackPanel>
+
+
+                                <Rectangle/>
+
+                                <Grid>
+                                    <TextBlock Classes="SettingsTitle"
+                                               Text="Подключение к 1С"/>
+
+                                    <Panel HorizontalAlignment="Right">
+                                        <Border Background="{DynamicResource GreenBrush}"
+                                                IsVisible="{Binding IsConnectDb}">
+                                            <TextBlock Text="Подключено"
+                                                       Foreground="{DynamicResource TxtGreenBrush}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"
+                                                       Margin="10,5"
+                                                       FontWeight="DemiBold"/>
+                                        </Border>
+
+                                        <Border Background="{DynamicResource RedBrush}"
+                                                IsVisible="{Binding !IsConnectDb}">
+                                            <TextBlock Text="Не подключено"
+                                                       Foreground="{DynamicResource TxtRedBrush}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"
+                                                       Margin="10,5"
+                                                       FontWeight="DemiBold"/>
+                                        </Border>
+                                    </Panel>
+                                </Grid>
+                                <TextBlock Text="Информационная база"
+                                           Margin="0,0,0,5"/>
+                                <Border Background="{DynamicResource SecondaryBrush}">
+                                    <StackPanel Margin="10">
+                                        <TextBlock Classes="FieldTitle"
+                                                   Text="Путь к информационной базе"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="10*"/>
+                                                <ColumnDefinition Width="1*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox Grid.Column="0"
+                                                     Background="{DynamicResource BgPanelBrush}"
+                                                     CornerRadius="10"
+                                                     BorderThickness="0"
+                                                     FontSize="15"
+                                                     Text="{Binding AppSettings.DbPath}"/>
+                                            <Button Classes="Folder"
+                                                    Grid.Column="1"
+                                                    Background="{DynamicResource BgPanelBrush}"
+                                                    Margin="10,0,0,0"
+                                                    CornerRadius="10"
+                                                    Command="{Binding PickDbCommand}">
+                                                <Panel>
+                                                    <Image Classes="PrimaryImage"
+                                                           Source="avares://CounterData/Assets/folder_icon_primary.png"
+                                                           Width="20"/>
+                                                    <Image Classes="SecondaryImage"
+                                                           Source="avares://CounterData/Assets/folder_icon_secondary.png"
+                                                           Width="20"/>
+                                                </Panel>
+                                            </Button>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+                                <WrapPanel>
+                                    <Panel>
+                                        <Button Classes="SettingsButton"
+                                                Content="Отключиться"
+                                                Command="{Binding DisconnectDbCommand}"
+                                                IsVisible="{Binding IsConnectDb}"/>
+
+                                        <Button Classes="SettingsButton"
+                                                Content="Подключиться"
+                                                Command="{Binding ConnectDbCommand}"
+                                                IsVisible="{Binding !IsConnectDb}"/>
+                                    </Panel>
+                                    <TextBlock Text="{Binding ErrConnect}"
+                                               Margin="10,0,0,0"
+                                               VerticalAlignment="Center"
+                                               Foreground="{DynamicResource TxtRedBrush}"/>
+                                </WrapPanel>
+
+                                <!--При подключении к конфигурации показать -->
+                                <StackPanel IsVisible="{Binding IsConnectDb}">
+                                    <TextBlock Classes="SettingsTitle"
+                                               Text="Выбранный счётчик"/>
+
+                                    <Border Background="{DynamicResource SecondaryBrush}">
+                                        <StackPanel Margin="10">
+                                            <TextBlock Classes="FieldTitle"
+                                                       Text="Счетчик из конфигурации"/>
+                                            <ComboBox HorizontalAlignment="Stretch"
+                                                      ItemsSource="{Binding Counters}"
+                                                      SelectedIndex="{Binding SelectedCounterIndex}"
+                                                      Margin="0,0,0,10"/>
+
+                                            <Grid HorizontalAlignment="Left">
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="*"/>
+                                                    <RowDefinition Height="*"/>
+                                                    <RowDefinition Height="*"/>
+                                                </Grid.RowDefinitions>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <TextBlock Grid.Column="0"
+                                                           Grid.Row="0"
+                                                           Classes="FieldTitle"
+                                                           Text="Серийный номер:  "/>
+                                                <TextBlock Grid.Column="1"
+                                                           Grid.Row="0" 
+                                                           Classes="FieldTitle"
+                                                           Text="{Binding SelectedCounter.SerialNumber}"/>
+
+                                                <TextBlock Grid.Column="0"
+                                                           Grid.Row="1"
+                                                           Classes="FieldTitle"
+                                                           Text="Ресурс:  "/>
+                                                <TextBlock Grid.Column="1"
+                                                           Grid.Row="1"
+                                                           Classes="FieldTitle"
+                                                           Text="{Binding SelectedCounter.Resource}"/>
+
+                                                <TextBlock Grid.Column="0"
+                                                           Grid.Row="2"
+                                                           Classes="FieldTitle"
+                                                           Text="Объект учета:  "/>
+                                                <TextBlock Grid.Column="1"
+                                                           Grid.Row="2"
+                                                           Classes="FieldTitle"
+                                                           Text="{Binding SelectedCounter.ObjectAddress}"/>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+
+                                <Rectangle/>
+
+                                <TextBlock Classes="SettingsTitle"
+                                           Text="Параметры распознавания"/>
+                                <Border Background="{DynamicResource SecondaryBrush}">
+                                    <StackPanel Margin="10">
+                                        <TextBlock Classes="FieldTitle"
+                                                   Text="Количество кадров для подтверждения"/>
+
+                                        <TextBox Background="{DynamicResource BgPanelBrush}"
+                                                 CornerRadius="10"
+                                                 BorderThickness="0"
+                                                 FontSize="15"
+                                                 Text="{Binding AppSettings.FramesCount}"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Rectangle/>
+
+                                <TextBlock Classes="SettingsTitle"
+                                           Text="Сохранение результатов"/>
+                                <Border Background="{DynamicResource SecondaryBrush}">
+                                    <StackPanel Margin="10">
+                                        <TextBlock Classes="FieldTitle"
+                                                   Text="Папка сохранения резульатов"/>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="10*"/>
+                                                <ColumnDefinition Width="1*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox Background="{DynamicResource BgPanelBrush}"
+                                                     CornerRadius="10"
+                                                     BorderThickness="0"
+                                                     FontSize="15"
+                                                     Text="{Binding AppSettings.RecognitionPath}"/>
+                                            <Button Classes="Folder"
+                                                    Grid.Column="1"
+                                                    Background="{DynamicResource BgPanelBrush}"
+                                                    Margin="10,0,0,0"
+                                                    CornerRadius="10"
+                                                    Command="{Binding PickFolderCommand}">
+                                                <Panel>
+                                                    <Image Classes="PrimaryImage"
+                                                           Source="avares://CounterData/Assets/folder_icon_primary.png"
+                                                           Width="20"/>
+                                                    <Image Classes="SecondaryImage"
+                                                           Source="avares://CounterData/Assets/folder_icon_secondary.png"
+                                                           Width="20"/>
+                                                </Panel>
+                                            </Button>
+                                        </Grid>
+                                    </StackPanel>
+                                </Border>
+
+
+                                <Button Classes="SettingsButton"
+                                        Content="Применить настройки"
+                                        Command="{Binding SaveSettingsCommand}"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+
+</Window>

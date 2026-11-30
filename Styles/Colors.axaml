@@ -1,0 +1,26 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="Primary">#186bf1</Color>
+    <Color x:Key="Secondary">#eff1f8</Color>
+    <Color x:Key="TxtSecondary">#708090</Color>
+    <Color x:Key="BgBase">#ECF0FD</Color>
+    <Color x:Key="BgSurface">#F5F7FD</Color>
+    <Color x:Key="BgPanel">#FFF</Color>
+
+    <Color x:Key="Green">#E4F6EB</Color>
+    <Color x:Key="TxtGreen">#0B9548</Color>
+
+    <Color x:Key="Red">#FFCCCC</Color>
+    <Color x:Key="TxtRed">#CA0147</Color>
+    
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}" />
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}" />
+    <SolidColorBrush x:Key="BgBaseBrush" Color="{StaticResource BgBase}" />
+    <SolidColorBrush x:Key="BgSurfaceBrush" Color="{StaticResource BgSurface}" />
+    <SolidColorBrush x:Key="TxtSecondaryBrush" Color="{StaticResource TxtSecondary}" />
+    <SolidColorBrush x:Key="BgPanelBrush" Color="{StaticResource BgPanel}" />
+    <SolidColorBrush x:Key="GreenBrush" Color="{StaticResource Green}" />
+    <SolidColorBrush x:Key="TxtGreenBrush" Color="{StaticResource TxtGreen}" />
+    <SolidColorBrush x:Key="RedBrush" Color="{StaticResource Red}" />
+    <SolidColorBrush x:Key="TxtRedBrush" Color="{StaticResource TxtRed}" />
+</ResourceDictionary>
