@@ -19,6 +19,7 @@
 - .NET
 - Avalonia UI
 - MVVM
+- keras
 - COM-объекты
 - 1С:Предприятие 8.3 и 8.5
 
